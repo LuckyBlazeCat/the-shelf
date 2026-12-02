@@ -1,7 +1,11 @@
 (function () {
   const chunkCounts = new Map([
-    ["shelf-optimized.glb", 4],
-    ["shelf-lit.glb", 4]
+    ["shelf-optimized.glb", 8],
+    ["shelf-lit.glb", 8],
+    ["fig-01-optimized.glb", 2],
+    ["fig-02-optimized.glb", 2],
+    ["fig-03-optimized.glb", 2],
+    ["fig-04-optimized.glb", 2]
   ]);
   const assembled = new Map();
   const nativeFetch = window.fetch.bind(window);
