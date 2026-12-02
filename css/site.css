@@ -1,0 +1,221 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-width: 320px;
+  min-height: 100%;
+  margin: 0;
+  background: var(--room-deep);
+  color: var(--ink);
+  font-family: var(--font-ui);
+}
+
+body {
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+button {
+  border: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.shelf {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  background: var(--room-deep);
+  transition:
+    background-color var(--lamp-transition),
+    color var(--lamp-transition);
+}
+
+model-viewer {
+  display: block;
+  width: 100%;
+  height: 100vh;
+  background-color: var(--room-deep);
+  --poster-color: var(--room-deep);
+  transition:
+    background-color var(--lamp-transition),
+    filter var(--lamp-transition);
+}
+
+.dust {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+model-viewer.is-inspecting .hotspot,
+model-viewer.is-inspecting .lamp-toggle {
+  display: none;
+}
+
+.lamp-toggle {
+  display: grid;
+  width: var(--control-size);
+  height: var(--control-size);
+  padding: 0;
+  place-items: center;
+  border: var(--rule-width) solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  color: transparent;
+  font-size: var(--type-26);
+  transition:
+    color var(--hotspot-transition),
+    border-color var(--hotspot-transition);
+}
+
+.lamp-toggle:hover,
+.lamp-toggle:focus-visible {
+  border-color: var(--light-hot);
+  color: var(--light-hot);
+}
+
+.lamp-toggle:focus-visible,
+.back-button:focus-visible,
+.hotspot:focus-visible {
+  outline: var(--focus-width) solid var(--light-hot);
+  outline-offset: var(--focus-offset);
+}
+
+.hotspot {
+  width: var(--hotspot-size);
+  height: var(--hotspot-size);
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--ink) 40%, transparent);
+  color: var(--room-deep);
+  font-family: var(--font-accession);
+  font-size: var(--accession-size);
+  line-height: 1;
+  opacity: 1;
+  transition:
+    transform var(--hotspot-transition),
+    border-color var(--hotspot-transition),
+    background-color var(--hotspot-transition);
+}
+
+.hotspot:hover,
+.hotspot:focus-visible {
+  border-color: var(--light-hot);
+  background: transparent;
+  transform: scale(1.15);
+}
+
+.hotspot[data-visited="true"] {
+  border-color: color-mix(in srgb, var(--light-hot) 60%, transparent);
+  background: transparent;
+}
+
+.caption-panel {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  bottom: 0;
+  width: min(var(--panel-width), 100%);
+  max-width: var(--caption-max-width);
+  padding: var(--panel-padding-desktop);
+  border-top: var(--rule-width) solid var(--rule);
+  background: color-mix(in srgb, var(--room-wall) 96%, transparent);
+  transform: translateY(100%);
+  transition: transform var(--panel-transition);
+}
+
+.caption-panel.is-open {
+  transform: translateY(0);
+}
+
+.back-button {
+  min-height: var(--control-size);
+  margin: calc(var(--space-2) * -1) 0 var(--space-4);
+  padding: var(--space-2) var(--space-3);
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: var(--button-size);
+  font-weight: 500;
+  text-align: left;
+}
+
+.back-button:hover {
+  color: var(--ink);
+}
+
+.accession {
+  margin: 0;
+  color: var(--ink-muted);
+  font-family: var(--font-accession);
+  font-size: var(--accession-size);
+  line-height: var(--accession-line-height);
+}
+
+.caption-rule {
+  width: 100%;
+  height: var(--rule-width);
+  margin: var(--space-2) 0;
+  background: var(--rule);
+}
+
+.caption-panel h1 {
+  max-width: 16ch;
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-name);
+  font-size: var(--name-size);
+  font-weight: 400;
+  letter-spacing: var(--name-tracking);
+  line-height: var(--name-line-height);
+}
+
+.caption-line {
+  max-width: var(--caption-max-width);
+  margin: var(--space-4) 0 0;
+  color: var(--ink);
+  font-family: var(--font-name);
+  font-size: var(--caption-size);
+  font-style: italic;
+  line-height: var(--caption-line-height);
+}
+
+.trivia {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+  color: var(--ink-muted);
+  font-size: var(--trivia-size);
+  line-height: var(--trivia-line-height);
+}
+
+.trivia p {
+  margin: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 600px) {
+  .caption-panel {
+    width: 100%;
+    padding: var(--panel-padding-mobile);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hotspot,
+  .lamp-toggle,
+  .shelf,
+  model-viewer {
+    transition: none;
+  }
+}

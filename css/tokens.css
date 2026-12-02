@@ -1,0 +1,100 @@
+:root {
+  color-scheme: dark;
+
+  /* Warm side - tungsten */
+  --room-deep: #1a1411;
+  --room-wall: #2b221c;
+  --shelf-wood: #4a3728;
+  --light-warm: #f6e2bd;
+  --light-hot: #ffd9a0;
+  --ink: #efe4d4;
+  --ink-muted: #b39f88;
+  --rule: #c08f4f;
+
+  --font-name: "Spectral", serif;
+  --font-ui: "Inter", sans-serif;
+  --font-accession: "IBM Plex Mono", monospace;
+
+  --type-12: 12px;
+  --type-14: 14px;
+  --type-16: 16px;
+  --type-20: 20px;
+  --type-26: 26px;
+  --type-34: 34px;
+  --type-46: 46px;
+  --name-size: 34px;
+  --name-line-height: 1.1;
+  --caption-size: 20px;
+  --caption-line-height: 1.4;
+  --trivia-size: 16px;
+  --trivia-line-height: 1.6;
+  --label-size: 12px;
+  --label-line-height: 1.2;
+  --accession-size: 12px;
+  --accession-line-height: 1.2;
+  --button-size: 14px;
+  --button-line-height: 1;
+  --name-tracking: -0.01em;
+  --label-tracking: 0.12em;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --panel-padding-mobile: 24px;
+  --panel-padding-desktop: 32px;
+  --caption-max-width: 62ch;
+  --panel-width: 380px;
+  --hotspot-size: 28px;
+  --control-size: 44px;
+
+  --panel-transition: 400ms cubic-bezier(.2, .7, .2, 1);
+  --hotspot-transition: 160ms;
+  --lamp-transition: 900ms;
+  --dust-opacity-min: 0.05;
+  --dust-opacity-max: 0.12;
+  --dust-cycle-min: 18s;
+  --dust-cycle-max: 30s;
+  --dust-count-min: 40;
+  --dust-count-max: 60;
+  --dust-radius-min: 1.1px;
+  --dust-radius-max: 2.1px;
+  --orb-count: 36;
+  --orb-radius-min: 0.55px;
+  --orb-radius-max: 0.9px;
+  --orb-opacity-min: 0.45;
+  --orb-opacity-max: 0.85;
+  --orb-halo-scale: 5;
+  --hotspot-idle-opacity: 0.4;
+  --hotspot-visited-opacity: 0.6;
+  --panel-opacity: 0.96;
+  --rule-width: 1px;
+  --focus-width: 2px;
+  --focus-offset: 2px;
+  --orbit-theta-limit: 55deg;
+  --orbit-phi-min: 62deg;
+  --orbit-phi-max: 88deg;
+}
+
+[data-theme="night"] {
+  --room-deep: #070b10;
+  --room-wall: #121b24;
+  --shelf-wood: #1e2a35;
+  --light-warm: #8fb4d4;
+  --light-hot: #c3dcef;
+  --ink: #c9d8e4;
+  --ink-muted: #6f8394;
+  --rule: #5b7488;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --panel-transition: 0ms;
+    --hotspot-transition: 0ms;
+    --lamp-transition: 0ms;
+  }
+}
