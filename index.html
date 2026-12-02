@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" data-theme="day">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Shelf</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Inter:wght@400;500&family=Spectral:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/chunk-loader.js"></script>
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <main class="shelf" aria-label="The Shelf figurine display">
+    <model-viewer id="stage"
+      src="models/shelf-optimized.glb"
+      camera-orbit="0deg 75deg 120%"
+      min-camera-orbit="-55deg 62deg auto"
+      max-camera-orbit="55deg 88deg auto"
+      disable-zoom
+      interaction-prompt="none"
+      shadow-intensity="1"
+      shadow-softness="1"
+      exposure="1"
+      touch-action="pan-y"
+      alt="A wooden shelf displaying collectible figurines">
+      <button class="hotspot" slot="hotspot-1"
+        data-position="0m 0.29m 0.05m"
+        data-normal="0 0 1"
+        data-fig="fig-01"
+        aria-label="Inspect: Prili">1</button>
+      <button class="hotspot" slot="hotspot-2"
+        data-position="-0.17m 0.28m 0.05m"
+        data-normal="0 0 1"
+        data-fig="fig-02"
+        aria-label="Inspect: Ani">2</button>
+      <button class="hotspot" slot="hotspot-3"
+        data-position="0.17m 0.29m 0.05m"
+        data-normal="0 0 1"
+        data-fig="fig-03"
+        aria-label="Inspect: Sora">3</button>
+      <button class="hotspot" slot="hotspot-4"
+        data-position="0m -0.025m 0.05m"
+        data-normal="0 0 1"
+        data-fig="fig-04"
+        aria-label="Inspect: Yukari">4</button>
+      <button class="lamp-toggle" id="lamp-toggle" slot="hotspot-lamp"
+        data-position="0.51m 0.24m 0.095m" data-normal="0 0 1"
+        type="button" aria-label="Lamp" aria-pressed="false"
+        title="Turn lamp on (night)"><span aria-hidden="true">☼</span></button>
+    </model-viewer>
+
+    <canvas class="dust" id="dust" aria-hidden="true"></canvas>
+
+    <section class="caption-panel" id="caption-panel" aria-live="polite" hidden>
+      <button class="back-button" id="back-button" type="button">Shelf</button>
+      <p class="accession" id="caption-accession"></p>
+      <div class="caption-rule" aria-hidden="true"></div>
+      <h1 id="caption-name"></h1>
+      <p class="caption-line" id="caption-line"></p>
+      <div class="trivia" id="caption-trivia"></div>
+    </section>
+  </main>
+</body>
+</html>
